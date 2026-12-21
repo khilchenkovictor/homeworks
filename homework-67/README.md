@@ -383,18 +383,19 @@ Uses `Comment.aggregate()` with `$group` (count, unique authors with `$addToSet`
 ### How to test
 
 Follow in browser:
-http://localhost:3001/api/comments/export
-http://localhost:3001/api/comments/export-array
-http://localhost:3001/api/comments/stats
+
+- `http://localhost:3001/api/comments/export`
+- `http://localhost:3001/api/comments/export-array`
+- `http://localhost:3001/api/comments/stats`
 
 or check it in postman by method GET.
 
-Also you can use this curl:
+Also you can use this curl in PowerShell to check time of first bytes download:
 
+```bash
 curl.exe -s -o NUL -w "first byte: %{time_starttransfer}s, total: %{time_total}s\n" http://localhost:3001/api/comments/export
 curl.exe -s -o NUL -w "first byte: %{time_starttransfer}s, total: %{time_total}s\n" http://localhost:3001/api/comments/export-array
-
-in PowerShell to check time of first bytes download
+```
 
 ## Other info
 
