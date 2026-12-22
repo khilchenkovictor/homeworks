@@ -1,0 +1,23 @@
+services:
+    app:
+        build: .
+        restart: always
+        ports: 
+            - "3000:3000"
+        environment:
+            - PORT=3000
+            - MONGODB_URI=mongodb://mongo:27017/commentsDB
+            - SECRET_KEY=${SECRET_KEY}
+        depends_on: 
+            - mongo
+        volumes:
+            - .:/app
+            - /app/node_modules
+    
+    mongo:
+        image: mongo
+        volumes:
+            - mongo-data:/data/db
+volumes:
+    mongo-data:
+
