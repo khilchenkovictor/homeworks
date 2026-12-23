@@ -1,4 +1,17 @@
+import { pipeline } from 'node:stream/promises';
+import { createReadStream, createWriteStream } from 'node:fs';
+import zlib from 'node:zlib';
+import { access } from 'node:fs/promises';
+import path from 'node:path';
+
 console.log('#58. JavaScript homework example file');
+
+/**
+ * @param {string} filePath - Path to the file that needs to be compressed.
+ * @returns {Promise<string>} Path to the compressed file.
+ * @throws {Error} If the source file cannot be found, accessed, or read.
+ * @throws {Error} If the compressed file cannot be created or written.
+ */
 
 /*
  *
@@ -38,7 +51,48 @@ console.log('#58. JavaScript homework example file');
  *
  */
 
+async function createUniquePath(wantedPath) {
+  const { dir, name, ext } = path.parse(wantedPath);
+  let pathName = wantedPath;
+  let i = 1;
+
+  while (true) {
+    try {
+      await access(pathName);
+      pathName = `${dir}/${name}(${i})${ext}`;
+      i++;
+    } catch {
+      return pathName;
+    }
+  }
+
+}
+
 async function compressFile(filePath) {
+  
+  try {
+
+    const resultPath = await createUniquePath(`${filePath}.gz`);
+
+    await pipeline(
+      createReadStream(filePath),
+      zlib.createGzip(),
+      createWriteStream(resultPath),
+    );
+
+    return resultPath
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      throw new Error(`File not found: ${filePath}`, { cause: err });
+    }
+    if (err.code === 'EACCES') {
+      throw new Error(`Permission denied: ${filePath}`, { cause: err });
+    }
+    if (err.code === 'EISDIR') {
+      throw new Error(`Expected a file, got a directory: ${filePath}`, { cause: err });
+    }
+    throw err;
+  }
 }
 
 /*
@@ -75,7 +129,32 @@ async function compressFile(filePath) {
  */
 
 async function decompressFile(compressedFilePath, destinationFilePath) {
-  // code here
+  try {
+
+    const resultPath = await createUniquePath(`${destinationFilePath}`);
+
+    await pipeline(
+      createReadStream(compressedFilePath),
+      zlib.createGunzip(),
+      createWriteStream(resultPath),
+    )
+
+    return resultPath
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      throw new Error(`File not found: ${compressedFilePath}`, { cause: err });
+    }
+    if (err.code === 'EACCES') {
+      throw new Error(`Permission denied: ${compressedFilePath}`, { cause: err });
+    }
+    if (err.code === 'EISDIR') {
+      throw new Error(`Expected a file, got a directory: ${compressedFilePath}`, { cause: err });
+    }
+    if (err.code === 'Z_DATA_ERROR') {
+      throw new Error(`Not a valid gzip file: ${compressedFilePath}`, { cause: err });
+    }
+    throw err;
+  }
 }
 
 // ! Перевірка роботи функцій стиснення та розпакування файлів
