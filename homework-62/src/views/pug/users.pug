@@ -1,0 +1,17 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/styles/reset.css")
+    link(rel="stylesheet", href="/styles/styles.css")
+  body
+    header.header
+      h1.header__title User list
+    main.user-list
+      ul.user-list__items
+        each user in users
+          li.user-list__item
+            a.user-list__link(href=`/users/${user.id}`)= user.name
+            p.user-list__email= user.email

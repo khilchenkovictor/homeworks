@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1 class="header__title">Article list</h1>
+    </header>
+
+    <main class="article-list">
+        <ul class="article-list__items">
+            <% articles.forEach(article => { %>
+                <li class="article-list__item">
+                    <a class="article-list__link" href="/articles/<%= article.id %>">
+                        <%= article.title %>
+                    </a>
+                    <p class="article-list__preview">
+                        <%= article.content %>
+                    </p>
+                </li>
+            <% }) %>
+        </ul>
+    </main>
+</body>
+
+</html>

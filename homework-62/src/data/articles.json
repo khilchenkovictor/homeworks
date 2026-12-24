@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "title": "What Is JavaScript?",
+    "content": "JavaScript is a programming language that makes web pages interactive and dynamic."
+  },
+  {
+    "id": 2,
+    "title": "Getting Started with HTML",
+    "content": "HTML provides the structure of a web page using elements such as headings, paragraphs, images, and links."
+  },
+  {
+    "id": 3,
+    "title": "CSS Basics",
+    "content": "CSS controls how a website looks, including its colors, fonts, spacing, and layout."
+  },
+  {
+    "id": 4,
+    "title": "Introduction to Node.js",
+    "content": "Node.js allows developers to run JavaScript outside the browser and build server-side applications."
+  },
+  {
+    "id": 5,
+    "title": "Why Use Express?",
+    "content": "Express is a lightweight Node.js framework that makes it easier to create web servers and routes."
+  },
+  {
+    "id": 6,
+    "title": "Working with JSON",
+    "content": "JSON is a simple text format commonly used to store and exchange data between applications."
+  },
+  {
+    "id": 7,
+    "title": "What Is an API?",
+    "content": "An API defines how different software applications communicate and share information."
+  },
+  {
+    "id": 8,
+    "title": "Git Fundamentals",
+    "content": "Git tracks changes in source code and helps developers manage different versions of a project."
+  },
+  {
+    "id": 9,
+    "title": "Discovering GitHub",
+    "content": "GitHub is a platform for hosting Git repositories and collaborating on software projects."
+  },
+  {
+    "id": 10,
+    "title": "A Quick Guide to npm",
+    "content": "npm is a package manager that helps JavaScript developers install and manage project dependencies."
+  },
+  {
+    "id": 11,
+    "title": "Variables in JavaScript",
+    "content": "Variables store data in a program. JavaScript provides const, let, and the older var keyword."
+  },
+  {
+    "id": 12,
+    "title": "Understanding Functions",
+    "content": "Functions group reusable instructions into blocks of code that can be called whenever they are needed."
+  },
+  {
+    "id": 13,
+    "title": "Introduction to Arrays",
+    "content": "An array is an ordered collection that stores multiple values in a single variable."
+  },
+  {
+    "id": 14,
+    "title": "Asynchronous JavaScript",
+    "content": "Asynchronous programming allows JavaScript to handle time-consuming tasks without blocking other operations."
+  },
+  {
+    "id": 15,
+    "title": "Getting to Know React",
+    "content": "React is a JavaScript library for building user interfaces from small, reusable components."
+  },
+  {
+    "id": 16,
+    "title": "What Is a Component?",
+    "content": "A component is an independent piece of a user interface that can be reused throughout an application."
+  },
+  {
+    "id": 17,
+    "title": "TypeScript for Beginners",
+    "content": "TypeScript adds static types to JavaScript, helping developers catch many errors before running their code."
+  },
+  {
+    "id": 18,
+    "title": "What Is a Database?",
+    "content": "A database stores information in an organized way so applications can retrieve and update it efficiently."
+  },
+  {
+    "id": 19,
+    "title": "Introduction to MongoDB",
+    "content": "MongoDB is a document-oriented database that stores data in flexible BSON documents."
+  },
+  {
+    "id": 20,
+    "title": "Writing a Good README",
+    "content": "A README explains what a project does and provides instructions for installation, configuration, and use."
+  }
+]
