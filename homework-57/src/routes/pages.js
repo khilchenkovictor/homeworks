@@ -5,32 +5,40 @@ export function handlePageRequest(req, res) {
     if (req.method !== 'GET') {
         return false
     } else {
-        switch (req.url) {
+        const { pathname } = new URL(req.url, 'http://localhost');
+
+        switch (pathname) {
             case '/':
                 sendHtml(
                     res, 
-                    providePage('Home', '<h1>Home</h1>'), 
+                    providePage('Home', 
+                        '<h1>Home</h1><p>Welcome to the Home Page</p>'
+                    ), 
                     200
                 );
                 break;
             case '/about':
                 sendHtml(
                     res, 
-                    providePage('About', '<h1>About</h1>'), 
+                    providePage('About', 
+                        '<h1>About</h1><p>Learn more about us</p>'
+                    ), 
                     200
                 );
                 break;
             case '/contact':
                 sendHtml(
                     res, 
-                    providePage('Contacts', '<h1>Contacts</h1>'), 
+                    providePage('Contact', 
+                        '<h1>Contact</h1><p>Get in touch</p>'
+                    ),
                     200
                 );
                 break;
             default:
                 sendHtml(
                     res, 
-                    providePage('404', '<h1>Page Not Found 404</h1>'), 
+                    providePage('404', '<h1>Page Not Found</h1>'), 
                     404
                 );
                 break;
